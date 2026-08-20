@@ -1,0 +1,10 @@
+{
+  "$schema": "https://modelcontextprotocol.io/schema/mcp.json",
+  "mcpServers": {
+    "vapi-controller": {
+      "command": "node",
+      "args": ["dist/mcp/server.js"],
+      "env": {}
+    }
+  }
+}

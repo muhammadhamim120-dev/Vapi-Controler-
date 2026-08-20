@@ -1,0 +1,50 @@
+{
+  "name": "vapi-controller-ai",
+  "version": "1.0.0",
+  "description": "An AI assistant that controls Vapi entirely through the Vapi REST API using natural language commands.",
+  "main": "dist/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "dev": "ts-node src/index.ts",
+    "start": "node dist/index.js",
+    "cli": "ts-node src/index.ts",
+    "mcp": "ts-node src/mcp/server.ts",
+    "mcp:start": "node dist/mcp/server.js",
+    "webhook": "ts-node src/webhook.ts",
+    "webhook:start": "node dist/webhook.js",
+    "setup": "bash scripts/install.sh",
+    "start:mcp": "bash scripts/start-mcp.sh",
+    "verify": "TS_NODE_COMPILER_OPTIONS='{\"rootDir\":\".\"}' ts-node scripts/verify-connection.ts",
+    "verify:ghl": "TS_NODE_COMPILER_OPTIONS='{\"rootDir\":\".\"}' ts-node scripts/verify-ghl.ts"
+  },
+  "bin": {
+    "vapi-mcp": "bin/vapi-mcp.js"
+  },
+  "files": [
+    "dist",
+    "bin",
+    ".env.example"
+  ],
+  "keywords": [
+    "vapi",
+    "voice-ai",
+    "rest-api",
+    "typescript",
+    "cli"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "axios": "^1.7.7",
+    "dotenv": "^16.4.5",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.7.4",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.6.2"
+  }
+}
